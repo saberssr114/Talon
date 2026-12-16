@@ -26,18 +26,6 @@
 
                               link :
 
-<p align="center">
-  <a href="../dist/setup.apk" download>
-    <picture>
-      <img alt="Download TALON for Android — setup.apk, 2.7 MB, Android 10+" src="docs/assets/download-android-dark.png" width="48%">
-    </picture>
-  </a>
-  <a href="../dist/TalonSetup.exe" download>
-    <picture>
-      <img alt="Download TALON for Windows — TalonSetup.exe, 46.9 MB, Windows 10/11" src="docs/assets/download-windows-dark.png" width="48%">
-    </picture>
-  </a>
-</p>
 
 <p align="center">
   <strong>Android 10+</strong> — sideload <code>setup.apk</code> (allow install from this source). &nbsp;·&nbsp;
