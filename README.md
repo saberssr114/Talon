@@ -22,7 +22,7 @@
   <strong>No account. No cloud. No network permission.</strong>
 </p>
 
-## Download
+## Download For Android and Windows
 
                               link :
 
