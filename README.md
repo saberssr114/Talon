@@ -7,8 +7,7 @@
 </p>
 
 <p align="center">
-  <img width="1024" height="1024" alt="logo-1024" src="https://github.com/user-attachments/assets/8fb521a7-d418-4ee9-b795-167c8295ae96" />
-
+  link : 
   <img alt="Kotlin 2.0.20" src="https://img.shields.io/badge/Kotlin-2.0.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
   <img alt="Material 3" src="https://img.shields.io/badge/Material%203-6750A4?style=for-the-badge&logo=materialdesign&logoColor=white">
