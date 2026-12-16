@@ -100,5 +100,5 @@ direction to RTL without restarting the app.
 
 
 ----------------------------------
-Talon-Hide
+           Talon-Hide
 ----------------------------------
