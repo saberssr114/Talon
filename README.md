@@ -25,7 +25,7 @@
 
 ## Download For Android and Windows
 
-                              link :
+                              link :https://deft-chebakia-611c8e.netlify.app
 
 
 <p align="center">
