@@ -24,7 +24,7 @@
 
 ## Download
 
-link :
+                              link :
 
 <p align="center">
   <a href="../dist/setup.apk" download>
