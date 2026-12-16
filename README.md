@@ -35,6 +35,9 @@
 
 ---
 
+<img width="900" height="600" alt="download" src="https://github.com/user-attachments/assets/458b274f-2186-4f5b-9333-a6148a27d106" />
+
+
 ## About TALON
 
 TALON is a local-first Android app built with **Kotlin + Jetpack Compose + Material 3**. It keeps
