@@ -29,15 +29,11 @@
 <p align="center">
   <a href="../dist/setup.apk" download>
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/download-android-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="docs/assets/download-android-light.png">
       <img alt="Download TALON for Android — setup.apk, 2.7 MB, Android 10+" src="docs/assets/download-android-dark.png" width="48%">
     </picture>
   </a>
   <a href="../dist/TalonSetup.exe" download>
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/download-windows-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="docs/assets/download-windows-light.png">
       <img alt="Download TALON for Windows — TalonSetup.exe, 46.9 MB, Windows 10/11" src="docs/assets/download-windows-dark.png" width="48%">
     </picture>
   </a>
