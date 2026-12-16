@@ -23,9 +23,11 @@
   <strong>No account. No cloud. No network permission.</strong>
 </p>
 
+
 ## Download For Android and Windows
 
-                              link :https://deft-chebakia-611c8e.netlify.app
+
+link : https://deft-chebakia-611c8e.netlify.app
 
 
 <p align="center">
