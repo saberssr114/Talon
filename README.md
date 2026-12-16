@@ -73,6 +73,9 @@ skeletons, clear error states with retry, and a "lock now" action everywhere.
   <img src="docs/assets/palette.png" alt="TALON brand palette" width="86%">
 </p>
 
+<img width="900" height="600" alt="download" src="https://github.com/user-attachments/assets/13e4d1a2-58b0-4e8e-8e9e-afffbb4199f9" />
+
+
 | Theme | What it does |
 | :-- | :-- |
 | 🌗 **System** | Follows the Android dark/light setting automatically. |
