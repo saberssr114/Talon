@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <img width="1280" height="420" alt="download" src="https://github.com/user-attachments/assets/4170fbba-9ac0-4d73-8f1b-9c85aa5ce501" />
   <img alt="Kotlin 2.0.20" src="https://img.shields.io/badge/Kotlin-2.0.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
   <img alt="Material 3" src="https://img.shields.io/badge/Material%203-6750A4?style=for-the-badge&logo=materialdesign&logoColor=white">
@@ -135,120 +135,9 @@ direction to RTL without restarting the app.
 | ⚙️ **Settings** | Change PIN, lock now, theme, language, vault/cache sizes, clear cache and about. |
 | 🔁 **Change PIN** | Verify the old PIN and re-wrap the master key with the new one. |
 
-## Build & install
 
-One command builds, signs, verifies and publishes the release APK:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File F:\bm-build\android-compose\build-apk.ps1
-```
 
-**Signed APK:** `F:\bm-build\dist\setup.apk`  
-**Play bundle:** `F:\bm-build\dist\setup.aab` (use `-Bundle`)
-
-Install on a USB-debugging device:
-
-```powershell
-& 'F:\bm-build\tools\android-sdk\platform-tools\adb.exe' install -r F:\bm-build\dist\setup.apk
-```
-
-<details>
-<summary><strong>Manual Gradle commands, signing and low-memory notes</strong></summary>
-
-```powershell
-$env:JAVA_HOME        = 'F:\bm-build\tools\jdk\jdk-17.0.21.1+2'
-$env:ANDROID_HOME     = 'F:\bm-build\tools\android-sdk'
-$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
-$env:GRADLE_USER_HOME = 'F:\bm-build\tools\gradle-home'
-
-cd F:\bm-build\android-compose
-F:\bm-build\tools\gradle-8.7\bin\gradle.bat --no-daemon assembleRelease
-F:\bm-build\tools\gradle-8.7\bin\gradle.bat --no-daemon bundleRelease
-```
-
-Release signing is read from `keystore.properties`:
-
-```properties
-storeFile=../android/build/talon.jks
-storePassword=talon-build-2026
-keyAlias=talon
-keyPassword=talon-build-2026
-```
-
-The APK is signed with **APK Signature Scheme v3** (minSdk 29 / Android 10+). The certificate is the
-existing TALON release key, so the APK updates an installed `com.talon.vault` signed with the same key.
-
-This build machine has limited RAM, so `gradle.properties` runs tasks sequentially with two workers
-and `android.lint.checkReleaseBuilds = false` for release. Release lint previously crashed the Gradle
-daemon with a native OOM while running next to R8; it had already reported “No issues found”. Run
-`gradle lintRelease` manually on a larger machine if you need a fresh lint pass.
-
-</details>
-
-## Verified release
-
-| Check | Result |
-| :-- | :-- |
-| Build | `BUILD SUCCESSFUL` — `assembleRelease` + R8 minify + resource shrinking |
-| APK | `F:\bm-build\dist\setup.apk` · 2,708,553 bytes · SHA-256 `EBC0DEFD…1C52F7` |
-| Signature | `apksigner verify` passes; APK Signature Scheme **v3**, RSA 2048, 1 signer |
-| Certificate | `CN=Talon, OU=Talon, O=Talon, L=Local, ST=Local, C=US` |
-| Cert SHA-256 | `9bab2469c15c0ca20d46db18966cad5871e616999dd8714fbb58bdea2b36f2ed` |
-| Package | `com.talon.vault` · versionCode `2` · versionName `1.1.0` · minSdk `29` · targetSdk `34` |
-| Launcher | `com.talon.vault.MainActivity` · application `com.talon.vault.TalonApp` |
-| Permissions | No system permissions; only AndroidX's signature-level `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` self permission |
-| Hardening | `allowBackup=false`, `fullBackupContent=false`, `dataExtractionRules` set, `usesCleartextTraffic=false` |
-| Alignment | `zipalign -c -p 4` passes |
-| AAB | `F:\bm-build\dist\setup.aab` · 3,458,871 bytes · `jarsigner -verify` exit 0, `CN=Talon` |
-
-> **Runtime testing:** the project was built in a terminal-only environment without a device or
-> emulator. Verification above is static (build, signature, manifest, badging, alignment). Recommended
-> on-device smoke test: setup + recovery, add/open each media kind, share/export, change PIN, Arabic
-> RTL switch, and background auto-lock.
-
-## Project structure
-
-<details>
-<summary><strong>Show the source tree</strong></summary>
-
-```text
-android-compose/
-├─ settings.gradle.kts
-├─ build.gradle.kts              AGP 8.5.2 · Kotlin 2.0.20 · Compose compiler
-├─ gradle.properties             AndroidX, caching, conservative JVM settings
-├─ keystore.properties           Release signing (keep out of version control)
-├─ local.properties              SDK path
-├─ build-apk.ps1                 Build + sign + verify + publish to dist/
-├─ README.md
-├─ docs/
-│  ├─ make_assets.py             Generates the README banners, themes, flags and GIF
-│  └─ assets/                    Local README images (no external hosting)
-└─ app/
-   ├─ build.gradle.kts           SDK levels, signing, R8, dependencies
-   ├─ proguard-rules.pro
-   └─ src/main/
-      ├─ AndroidManifest.xml     No system permissions; FileProvider; allowBackup=false
-      ├─ res/                    Logo, launcher icons, strings, themes, XML rules
-      └─ java/com/talon/vault/
-         ├─ TalonApp.kt          Application + manual DI container
-         ├─ MainActivity.kt      Edge-to-edge host, FLAG_SECURE, SAF, share, auto-lock
-         ├─ core/
-         │  ├─ crypto/           PBKDF2, AES-256-GCM, recovery code
-         │  ├─ i18n/             en / ar / ru / fr tables + formatting
-         │  └─ util/             Byte, date and MIME helpers
-         ├─ domain/
-         │  ├─ model/            VaultItem, stats, errors, language, theme
-         │  └─ repository/       VaultRepository contract
-         ├─ data/
-         │  ├─ prefs/            Non-sensitive settings only
-         │  └─ vault/            Encrypted config, index and blobs
-         └─ ui/
-            ├─ AppViewModel.kt   Single state holder (routes, flows, epoch locking)
-            ├─ TalonRoot.kt      Theme, RTL direction, routes, snackbar
-            ├─ Dialogs.kt        Recovery-code and import-progress dialogs
-            ├─ theme/            Brand palette + Material 3 schemes
-            ├─ components/       Logo, PIN boxes, keypad, skeletons, pills
-            └─ screens/          Splash, onboarding, setup, unlock, home, viewer, settings, change PIN
 ```
 
 </details>
