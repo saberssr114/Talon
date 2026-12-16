@@ -87,23 +87,10 @@ skeletons, clear error states with retry, and a "lock now" action everywhere.
   <img src="docs/assets/palette.png" alt="TALON brand palette" width="86%">
 </p>
 
-| Theme | What it does |
-| :-- | :-- |
-| 🌗 **System** | Follows the Android dark/light setting automatically. |
-| 🌙 **Dark** | OLED-friendly `#07080C` background with the signature `#FF3B4D` accent. |
-| ☀️ **Light** | Clean `#F7F8FA` surfaces with a deeper `#D91F33` accent for contrast. |
 
 The brand style is deliberately flat: solid surfaces, thin outlines, no glows or gradients. Red is
 used only for the primary action, selected chips, the lock/FAB and security highlights.
 
-## Languages
-
-| | Language | Code | Layout |
-| :--: | :-- | :--: | :-- |
-| <img src="docs/assets/flag-en.png" width="26" alt="English"> | **English** | `en` | LTR |
-| <img src="docs/assets/flag-ar.png" width="26" alt="Arabic"> | **العربية** (Arabic) | `ar` | **RTL** |
-| <img src="docs/assets/flag-ru.png" width="26" alt="Russian"> | **Русский** (Russian) | `ru` | LTR |
-| <img src="docs/assets/flag-fr.png" width="26" alt="French"> | **Français** (French) | `fr` | LTR |
 
 Switching language is instant and persists across launches. Arabic flips the entire Compose layout
 direction to RTL without restarting the app.
