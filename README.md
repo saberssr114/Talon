@@ -25,7 +25,9 @@
 
 ## Download
 
+------------------------------------------------
 LINK : https://deft-chebakia-611c8e.netlify.app
+------------------------------------------------
 
 <p align="center">
   <strong>Android 10+</strong> — sideload <code>setup.apk</code> (allow install from this source). &nbsp;·&nbsp;
