@@ -55,21 +55,6 @@ identity, same offline promise, no WebView and no telemetry.
 Plus: rename, delete, vault statistics, storage/cache controls, a recovery-code copy button, loading
 skeletons, clear error states with retry, and a "lock now" action everywhere.
 
-## See it in action
-
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="TALON demo: PIN lock, themes and languages" width="86%">
-</p>
-
-## Themes & brand
-
-<p align="center">
-  <img src="docs/assets/themes.png" alt="TALON dark and light themes" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/assets/palette.png" alt="TALON brand palette" width="86%">
-</p>
 
 
 The brand style is deliberately flat: solid surfaces, thin outlines, no glows or gradients. Red is
