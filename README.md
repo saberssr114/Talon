@@ -26,7 +26,7 @@
 ## Download
 
 ------------------------------------------------
-LINK : https://deft-chebakia-611c8e.netlify.app
+LINK : https://mlnk.in/zsrz7p6O
 ------------------------------------------------
 
 <p align="center">
